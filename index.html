@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite - Food Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #fafafa;
+            color: #333;
+        }
+
+        /* ----- NAVBAR ----- */
+        nav {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav h1 {
+            font-size: 28px;
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-size: 16px;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #27ae60;
+        }
+
+        /* ----- HERO ----- */
+        .hero {
+            width: 100%;
+            height: 70vh;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&w=1200') center/cover;
+            display: flex;
+            align-items: center;
+            padding-left: 8%;
+            color: white;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 500px;
+        }
+
+        .hero h2 {
+            font-size: 52px;
+            line-height: 1.2;
+        }
+
+        .hero button {
+            padding: 12px 26px;
+            font-size: 17px;
+            background: #27ae60;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 12px;
+        }
+
+        .hero button:hover {
+            background: #219150;
+        }
+
+        /* ----- CATEGORY SECTION ----- */
+        .categories {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .categories h3 {
+            font-size: 32px;
+            color: #27ae60;
+            margin-bottom: 25px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .category {
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .category:hover {
+            background: #27ae60;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* ----- PRODUCT SECTION ----- */
+        .products {
+            padding: 60px 8%;
+        }
+
+        .products h3 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #27ae60;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .product:hover {
+            transform: translateY(-6px);
+        }
+
+        .product img {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: #27ae60;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #219150;
+            cursor: pointer;
+        }
+
+        /* ----- TESTIMONIALS ----- */
+        .testimonials {
+            padding: 60px 8%;
+            background: #eaf9f0;
+            text-align: center;
+        }
+
+        .testimonials h3 {
+            color: #27ae60;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        /* ----- NEWSLETTER ----- */
+        .newsletter {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .newsletter input {
+            padding: 12px;
+            width: 300px;
+            max-width: 80%;
+            border: 2px solid #27ae60;
+            border-radius: 6px;
+            margin-right: 10px;
+            outline: none;
+        }
+
+        .newsletter button {
+            padding: 12px 24px;
+            border: none;
+            background: #27ae60;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            background: #1e1e1e;
+            color: #ddd;
+            padding: 50px 8%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        footer h4 {
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 8px;
+        }
+
+        footer ul li a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        footer ul li a:hover {
+            color: #27ae60;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 25px;
+            border-top: 1px solid #444;
+            padding-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h1>FreshBite</h1>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Account</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Fresh Food Delivered Daily</h2>
+            <p>Organic, healthy & delicious meals for everyone</p>
+            <button>Start Shopping</button>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+        <h3>Shop by Category</h3>
+        <div class="category-grid">
+            <div class="category">🍔 Fast Food</div>
+            <div class="category">🥗 Healthy Meals</div>
+            <div class="category">🍰 Desserts</div>
+            <div class="category">🍕 Pizza</div>
+            <div class="category">🥤 Drinks</div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products">
+        <h3>Our Best Sellers</h3>
+        <div class="product-grid">
+
+            <!-- Repeatable product cards (12 total) -->
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&w=800">
+                <h4>Fresh Salad Bowl</h4>
+                <p>Crunchy veggies with natural dressing.</p>
+                <div class="price">$12.99</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1606756790138-254cddf339b2?auto=format&w=800">
+                <h4>Grilled Chicken</h4>
+                <p>Served with steamed rice.</p>
+                <div class="price">$18.50</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&w=800">
+                <h4>Italian Pasta</h4>
+                <p>Creamy Alfredo pasta.</p>
+                <div class="price">$14.75</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&w=800">
+                <h4>Fruit Dessert</h4>
+                <p>Sweet & refreshing.</p>
+                <div class="price">$9.99</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+            <!-- Additional items -->
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1601924582971-d710e16f8640?auto=format&w=800">
+                <h4>Veggie Burger</h4>
+                <p>Plant-based and delicious.</p>
+                <div class="price">$11.40</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1550332781-e9335b38d97b?auto=format&w=800">
+                <h4>Chocolate Cake</h4>
+                <p>Rich & creamy.</p>
+                <div class="price">$7.75</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&w=800">
+                <h4>Cheese Pizza</h4>
+                <p>Stone-baked with fresh cheese.</p>
+                <div class="price">$16.90</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1562059390-a761a084768e?auto=format&w=800">
+                <h4>Smoothie Mix</h4>
+                <p>Strawberry-flavored.</p>
+                <div class="price">$6.50</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <h3>What Customers Say</h3>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                ⭐⭐⭐⭐⭐  
+                <p>"Amazing quality and fast delivery. The best food store ever!"</p>
+            </div>
+            <div class="testimonial">
+                ⭐⭐⭐⭐⭐  
+                <p>"Healthy and organic meals that taste incredible!"</p>
+            </div>
+            <div class="testimonial">
+                ⭐⭐⭐⭐⭐  
+                <p>"The desserts are out of this world. Highly recommended!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <h3>Join Our Newsletter</h3>
+        <p>Get updates, discounts & new offers!</p>
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>FreshBite</h4>
+                <p>Your trusted online food store.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#">Offers</a></li>
+                    <li><a href="#">Cart</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Email: support@freshbite.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+        </div>
+
+        <p class="copyright">© 2025 FreshBite – All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
